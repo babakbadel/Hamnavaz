@@ -1,6 +1,7 @@
 "use client";
 
 import { FormEvent, useEffect, useRef, useState } from "react";
+import { filters } from "../../lib/levels";
 import Link from "next/link";
 import { Musician, MusicianSearchParams, searchMusicians } from "../../lib/api";
 
@@ -82,7 +83,7 @@ export default function MusiciansPage() {
             <label className="filter">ساز <input aria-label="فیلتر ساز" value={instrument} onChange={e => setInstrument(e.target.value)} placeholder="نام ساز" /></label>
             <label className="filter">شهر <input aria-label="فیلتر شهر" value={city} onChange={e => setCity(e.target.value)} placeholder="نام شهر" /></label>
             <label className="filter">سبک <input aria-label="فیلتر سبک" value={style} onChange={e => setStyle(e.target.value)} placeholder="سبک موسیقی" /></label>
-            <label className="filter">مهارت <select aria-label="فیلتر مهارت" value={skill} onChange={e => setSkill(e.target.value)}><option value="">همه</option><option value="beginner">مبتدی</option><option value="intermediate">متوسط</option><option value="advanced">حرفه‌ای</option><option value="teacher">مدرس</option></select></label>
+            <label className="filter">مهارت <select aria-label="فیلتر مهارت" value={skill} onChange={e => setSkill(e.target.value)}><option value="">همه</option>{filters.map(([id,label]) => <option key={id} value={id}>{label}</option>)}</select></label>
             <button type="button" className="online-filter" aria-pressed={online} onClick={() => { setOnline(!online); void runSearch(q, { city, instrument, style, skill, online: !online }); }}><span>●</span> فقط آنلاین</button>
           </div>
         </section>

@@ -38,7 +38,7 @@ export default function DashboardPage() {
     {error && <p role="alert">{error}</p>}
     <section className="dashboard-grid">
       <article className="panel dashboard-profile"><p className="eyebrow">پروفایل</p><h2>{profile?.display_name || "پروفایل نوازنده"}</h2><p>{profile?.city_name || profile?.city || "شهر ثبت نشده"}</p><small>{profile?.bio || "پروفایل خودت را کامل کن تا دیگران راحت‌تر تو را پیدا کنند."}</small><Link className="cta-button" href="/profile/edit">ویرایش پروفایل</Link></article>
-      <article className="panel"><p className="eyebrow">فعالیت</p><h2>همکاری‌های من</h2><p>درخواست‌های همکاری، پیام‌ها و فعالیت‌های موسیقی تو اینجا نمایش داده می‌شود.</p><div className="dashboard-actions"><Link href="/musicians">پیدا کردن هم‌نواز</Link><Link href="/messages">پیام‌ها</Link></div></article>
+      <article className="panel"><p className="eyebrow">فعالیت</p><h2>همکاری‌های من</h2><p>درخواست‌های همکاری، پیام‌ها و فعالیت‌های موسیقی تو اینجا نمایش داده می‌شود.</p><div className="dashboard-actions"><Link href="/musicians">پیدا کردن هم‌نواز</Link><Link href="/bands">گروه‌ها و سازهای من</Link><Link href="/activity">اعلان‌ها</Link><Link href="/collaboration">درخواست‌ها</Link><Link href="/messages">پیام‌ها</Link></div></article>
     </section>
   </main>;
 }

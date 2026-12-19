@@ -1,5 +1,6 @@
 "use client";
 
+import { skillLabel } from "../../../lib/levels";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { useParams } from "next/navigation";
@@ -28,7 +29,7 @@ export default function MusicianProfile() {
       <div className="profile-main-info"><p className="eyebrow">پروفایل نوازنده</p><h1>{p.display_name}</h1><p className="profile-location">📍 {p.city_name || p.city || "شهر ثبت نشده"}</p><div className="profile-tags"><span>عضو همنواز</span><span>پروفایل موسیقی</span>{p.is_verified && <span>✓ تأییدشده</span>}</div></div>
       <div className="profile-actions"><Link className="primary-btn" href={`/collaboration/${p.id}`}>درخواست همکاری <span>←</span></Link><Link className="secondary-btn" href={`/messages?user=${p.id}`}>ارسال پیام</Link></div>
     </section>
-    <section className="profile-content-grid"><article className="profile-panel profile-about"><div className="panel-kicker">01</div><h2>درباره من</h2><p>{p.bio || "این نوازنده هنوز توضیحی درباره خودش ثبت نکرده است."}</p></article><article className="profile-panel"><div className="panel-kicker">02</div><h2>ساز و مهارت</h2>{data.instruments.length ? <div className="profile-skills">{data.instruments.map((x, i) => <div className="profile-skill" key={String(x.id ?? i)}><span className="skill-icon">♫</span><div><strong>{String(x.instrument_id ?? "ساز")}</strong><small>{String(x.level ?? "فعال")}</small></div></div>)}</div> : <p className="muted">هنوز سازی ثبت نشده است.</p>}</article></section>
+    <section className="profile-content-grid"><article className="profile-panel profile-about"><div className="panel-kicker">01</div><h2>درباره من</h2><p>{p.bio || "این نوازنده هنوز توضیحی درباره خودش ثبت نکرده است."}</p></article><article className="profile-panel"><div className="panel-kicker">02</div><h2>ساز و مهارت</h2>{data.instruments.length ? <div className="profile-skills">{data.instruments.map((x, i) => <div className="profile-skill" key={String(x.id ?? i)}><span className="skill-icon">♫</span><div><strong>{String(x.instrument_name || "ساز")}</strong><small>{skillLabel(x.level)}</small></div></div>)}</div> : <p className="muted">هنوز سازی ثبت نشده است.</p>}</article></section>
     <section className="profile-next"><div><p className="eyebrow">قدم بعدی</p><h2>برای یک همکاری واقعی آماده‌ای؟</h2><p>یک پیام بفرست و گفت‌وگو را برای تمرین، هم‌نوازی یا اجرا شروع کن.</p></div><Link className="primary-btn" href={`/collaboration/${p.id}`}>شروع همکاری ←</Link></section>
     <style>{`
       .profile-page{padding-bottom:80px}.profile-nav{height:82px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(255,255,255,.06)}.profile-brand{font-family:Estedad,Vazirmatn,sans-serif;font-size:20px;font-weight:900}.profile-brand span{color:#d9b45b;margin-left:7px}.back-link{color:#9ba6b8;font-size:13px;font-weight:700}.back-link:hover{color:#d9b45b}

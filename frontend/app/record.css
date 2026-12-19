@@ -1,0 +1,160 @@
+/* HN-001-003 — shared sleeve and record motif */
+.hz-home .hero-copy h1 {
+  line-height: 1.55;
+  letter-spacing: -1.6px;
+  font-size: clamp(34px, 4.4vw, 62px);
+}
+.hn-home-actions {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 10px;
+  margin-top: 14px;
+}
+.hn-home-actions > * {
+  font-weight: 800;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  border: 1px solid #e8c375;
+  background: transparent;
+  color: #ffe1a3;
+  border-radius: 13px;
+  min-height: 50px;
+  padding: 8px 4px;
+}
+.hn-home-actions > button {
+  color: #0a101e;
+  background: #f1ca7a;
+}
+.hn-home-actions > *:hover {
+  border-color: white;
+  filter: brightness(1.12);
+}
+.hn-record {
+  --gold: #ffe0a0;
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  min-height: 485px;
+  border: 1px solid #574974;
+  border-radius: 32px;
+  background:
+    radial-gradient(ellipse at 68% 12%, #a78cd1, transparent 58%),
+    linear-gradient(125deg, #473066, #162235 68%);
+  display: flex;
+  align-items: end;
+}
+.hn-vinyl {
+  pointer-events: none;
+  aspect-ratio: 1;
+  position: absolute;
+  top: -18%;
+  left: 5%;
+  width: 112%;
+  border-radius: 50%;
+  box-shadow: 0 12px 35px #0a0317b3;
+  outline: 1px solid #a48ab8;
+  background:
+    repeating-radial-gradient(circle, #fff1 0 1px, transparent 1.4px 3.3px),
+    conic-gradient(
+      from 25deg,
+      #0b0c14,
+      #373349 10%,
+      #12101d 17%,
+      #070917 28%,
+      #4f4356 37%,
+      #101021 47%,
+      #080913 60%,
+      #302843 68%,
+      #9290b2 74%,
+      #131220 81%,
+      #0b0c14 95%
+    );
+  transition: transform 0.65s ease;
+}
+.hn-vinyl:after {
+  content: "";
+  position: absolute;
+  inset: 30%;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle, #14131d 4%, #f9d788 4.5% 10%, transparent 10%),
+    repeating-radial-gradient(ellipse at 30% 110%, transparent 0 6%, #6b43208c 6.4% 6.9%),
+    linear-gradient(135deg, #ffe5a7, #dc963f);
+  border: 4px solid #100f17;
+  box-shadow: 0 0 0 4px #fff2;
+}
+.hn-record > :last-child {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  padding: 80px 30px 34px;
+  gap: 9px;
+  width: 100%;
+  background: linear-gradient(transparent, #0b101ef7 44%, #0b101e);
+}
+.hn-record small {
+  color: #bda4fc;
+}
+.hn-record strong {
+  font-size: clamp(20px, 2.1vw, 28px);
+}
+.hn-record span {
+  color: var(--gold);
+  font-weight: 700;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hn-record:hover .hn-vinyl {
+    transform: rotate(25deg);
+  }
+}
+@media (max-width: 900px) {
+  .hz-home .home-hero {
+    grid-template-columns: 1fr;
+    gap: 22px;
+    min-height: 0;
+    padding: 24px 0;
+  }
+  .hn-record {
+    min-height: 154px;
+    border-radius: 22px;
+  }
+  .hn-record .hn-vinyl {
+    width: 205px;
+    left: -88px;
+    top: -18%;
+  }
+  .hn-record > :last-child {
+    padding: 18px 18px 18px 116px;
+    background: none;
+  }
+  .hz-home .lead {
+    font-size: 15px;
+  }
+  .hz-home .hero-copy h1 {
+    margin-bottom: 4px;
+  }
+  .hn-home-actions > * {
+    font-size: 14px;
+  }
+}
+@media (max-width: 600px) {
+  .hz-home .discover-panel .filter-grid {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 8px;
+  }
+  .hz-home .filter-grid select {
+    min-width: 0;
+    width: 100%;
+    font-size: 13px;
+    padding: 8px 5px;
+  }
+  .hz-home .discover-panel:before,
+  .hz-home .discover-panel:after {
+    display: none !important;
+  }
+  .hz-home .discover-panel {
+    margin-top: 16px;
+  }
+}

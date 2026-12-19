@@ -75,3 +75,42 @@ export function createProfile(data: ProfileInput) {
   return request<Musician>(`/musician/profile?${query}`, { method: "POST" });
 }
 export const updateProfile = (data: ProfileInput) => request<Musician>("/musician/profile", { method: "PATCH", body: JSON.stringify(data) });
+
+// HN-001-003 · Member directory and band invitations
+export type Player = { user_id: number; display_name: string; city: string | null };
+export type Candidate = Player & { same_city: boolean; primary: boolean; level: string };
+export type SeatReply = {
+  id: number; person: Player;
+  status: "accepted" | "invited" | "applied" | "declined" | "cancelled" | "filled";
+};
+export type BandSeat = {
+  id: number; instrument: string; instrument_id: string; member: Player | null; replies: SeatReply[];
+};
+export type BandDraft = {
+  name: string; city: string; practice: string; purpose: string; venue: string; payment: string; instruments: string[];
+};
+export type Band = Omit<BandDraft, "instruments"> & {
+  id: number; owner: Player; seats: BandSeat[]; closed: boolean;
+};
+export type BandScope = "open" | "fit" | "mine";
+export type Decision = "accept" | "decline" | "cancel" | "leave";
+type Result = { id: number; status: string };
+export type Playing = { instrument_id: string; level: string; is_primary: boolean };
+export const getPlaying = () => request<Playing[]>("/musician-instrument/me");
+export const addPlaying = (instrument: string, level: string, primary: boolean) =>
+  request<Playing>("/musician-instrument/?" + new URLSearchParams({ instrument_id: instrument, level, is_primary: String(primary) }), { method: "POST" });
+export const removePlaying = (instrument: string) =>
+  request("/musician-instrument/" + encodeURIComponent(instrument), { method: "DELETE" });
+export const getBands = (scope: BandScope, page: number) =>
+  request<Band[]>(`/bands/?scope=${scope}&page=${page}`);
+export const newBand = (data: BandDraft) =>
+  request<Result>("/bands/", { method: "POST", body: JSON.stringify(data) });
+export const findPlayers = (band: number, seat: number) =>
+  request<Candidate[]>(`/bands/${band}/seats/${seat}/candidates`);
+export const joinBand = (band: number, seat: number) =>
+  request<Result>(`/bands/${band}/seats/${seat}/apply`, { method: "POST" });
+export const invitePlayer = (band: number, seat: number, user: number) =>
+  request<Result>(`/bands/${band}/seats/${seat}/invite/${user}`, { method: "POST" });
+export const respond = (band: number, reply: number, action: Decision) =>
+  request<Result>(`/bands/${band}/replies/${reply}`, { method: "PUT", body: JSON.stringify({ action }) });
+export const closeBand = (id: number) => request<Result>(`/bands/${id}/close`, { method: "PUT" });

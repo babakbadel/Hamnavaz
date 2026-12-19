@@ -2,29 +2,18 @@
 
 import Link from "next/link";
 import { FormEvent, useEffect, useState } from "react";
-import { searchMusicians, type Musician } from "../lib/api";
+import { filters } from "../lib/levels";
+import { getInstruments, searchMusicians, type Musician } from "../lib/api";
 
 const instruments = ["گیتار", "پیانو", "ویولن", "دف", "تار", "سه‌تار"];
 const cities = ["تهران", "اصفهان", "شیراز", "مشهد", "تبریز"];
-const skills = ["مبتدی", "متوسط", "حرفه‌ای", "مدرس"];
 const styles = ["پاپ", "سنتی", "راک", "کلاسیک", "جاز"];
-
-const teachers = [
-  { name: "استاد مهدی", instrument: "گیتار", level: "حرفه‌ای", avatar: "🎸" },
-  { name: "استاد نازنین", instrument: "پیانو", level: "مدرس", avatar: "🎹" },
-  { name: "استاد علی", instrument: "تار و سه‌تار", level: "مدرس", avatar: "🎵" },
-];
-
-const concerts = [
-  { title: "شب موسیقی همنواز", place: "تهران · تالار وحدت", date: "۲۸ شهریور", image: "🎤" },
-  { title: "آوای اصفهان", place: "اصفهان · سالن سیتی‌سنتر", date: "۴ مهر", image: "🎻" },
-  { title: "هم‌صدا", place: "شیراز · سالن حافظ", date: "۱۲ مهر", image: "🎸" },
-];
 
 export default function HomePage() {
   const [loggedIn, setLoggedIn] = useState(false);
   const [q, setQ] = useState("");
   const [city, setCity] = useState("");
+  const [catalog, setCatalog] = useState(instruments);
   const [instrument, setInstrument] = useState("");
   const [skill, setSkill] = useState("");
   const [style, setStyle] = useState("");
@@ -36,6 +25,9 @@ export default function HomePage() {
 
   useEffect(() => {
     let active = true;
+    getInstruments().then(rows => {
+      if (active && rows.length) setCatalog(rows.map(x=>x.name).sort((a,b)=>a.localeCompare(b,"fa")));
+    }).catch(() => { /* Keep the starter list if the catalog is unavailable. */ });
     searchMusicians({ online: true, limit: 4 })
       .then((data) => {
         if (!active) return;
@@ -79,26 +71,31 @@ export default function HomePage() {
     <section className="home-hero container">
       <div className="hero-copy">
         <p className="eyebrow">جامعه‌ای برای آدم‌های موسیقی</p>
-        <h1>موسیقی وقتی بهتر می‌شود که <span>تنها نباشد.</span></h1>
-        <p className="lead">هم‌نواز، استاد، گروه و فرصت‌های اجرا را پیدا کن؛ از یک جستجوی ساده تا یک همکاری واقعی روی صحنه.</p>
+        <h1>هم‌نوازت را پیدا کن،<br/><span>گروهت را بساز.</span></h1>
+        <p className="lead">ساز و شهرت را انتخاب کن. برای تمرین، ضبط یا اجرا با نوازنده‌های دیگر آشنا شو.</p>
         <form className="discover-panel" onSubmit={discover}>
           <div className="discover-title"><span>🔎</span><div><strong>هم‌نوازت را پیدا کن</strong><small>بر اساس شهر، ساز، مهارت و سبک</small></div></div>
           <input value={q} onChange={e => setQ(e.target.value)} placeholder="نام نوازنده، ساز یا سبک..." aria-label="جستجو" />
           <div className="filter-grid">
-            <select value={city} onChange={e => setCity(e.target.value)}><option value="">📍 همه شهرها</option>{cities.map(x => <option key={x}>{x}</option>)}</select>
-            <select value={instrument} onChange={e => setInstrument(e.target.value)}><option value="">🎸 همه سازها</option>{instruments.map(x => <option key={x}>{x}</option>)}</select>
-            <select value={skill} onChange={e => setSkill(e.target.value)}><option value="">⭐ همه مهارت‌ها</option>{skills.map(x => <option key={x}>{x}</option>)}</select>
-            <select value={style} onChange={e => setStyle(e.target.value)}><option value="">🎵 همه سبک‌ها</option>{styles.map(x => <option key={x}>{x}</option>)}</select>
+            <select aria-label="انتخاب شهر" value={city} onChange={e => setCity(e.target.value)}><option value="">📍 همه شهرها</option>{cities.map(x => <option key={x}>{x}</option>)}</select>
+            <select aria-label="انتخاب ساز" value={instrument} onChange={e => setInstrument(e.target.value)}><option value="">🎸 همه سازها</option>{catalog.map(x => <option key={x}>{x}</option>)}</select>
+            <select aria-label="انتخاب مهارت" value={skill} onChange={e => setSkill(e.target.value)}><option value="">⭐ همه مهارت‌ها</option>{filters.map(([id,label]) => <option key={id} value={id}>{label}</option>)}</select>
+            <select aria-label="انتخاب سبک" value={style} onChange={e => setStyle(e.target.value)}><option value="">🎵 همه سبک‌ها</option>{styles.map(x => <option key={x}>{x}</option>)}</select>
           </div>
-          <button className="primary-btn" type="submit">پیدا کن <span>←</span></button>
+          <div className="hn-home-actions">
+            <button type="submit">پیدا کردن هم‌نواز</button>
+            <Link href="/bands?new=1">＋ تشکیل بند</Link>
+          </div>
         </form>
       </div>
-      <div className="hero-visual"><div className="hero-note">♫</div><strong>یک پیام می‌تواند شروع یک همکاری باشد.</strong><span>تمرین · هم‌نوازی · آموزش · اجرا</span></div>
+      <Link className="hn-record" href="/bands"><div aria-hidden="true" className="hn-vinyl" />
+        <div><small>عضویت در گروه</small><strong>کدام گروه به ساز تو نیاز دارد؟</strong><span>دیدن گروه‌ها ←</span></div>
+      </Link>
     </section>
 
     <section className="section container"><SectionHead title="همین حالا آنلاین‌اند" text="اگر می‌خواهی همین امروز شروع کنی، از نوازنده‌هایی که آنلاین هستند پیدا کن." action="مشاهده همه" href="/musicians?online=true"/><div className="people-grid online-grid">
       {onlineLoading && <div className="person-card"><div><h3>در حال دریافت نوازنده‌ها…</h3><p>اتصال به همنواز</p></div></div>}
-      {!onlineLoading && onlineMusicians.map((p) => <Link href={`/musicians/${encodeURIComponent(p.id)}`} className="person-card" key={p.id}>
+      {!onlineLoading && onlineMusicians.map((p) => <Link href={`/musicians/${encodeURIComponent(p.user_id)}`} className="person-card" key={p.id}>
         <div className="avatar">{p.avatar_url ? <img src={p.avatar_url} alt="" width={52} height={52} /> : "🎵"}</div>
         <div><h3>{p.display_name}</h3><p>نوازنده همنواز</p><small>📍 {p.city_name || p.city || "شهر ثبت نشده"}</small></div>
         <b className="online-dot">● آنلاین</b>
@@ -106,19 +103,7 @@ export default function HomePage() {
       {!onlineLoading && onlineMusicians.length === 0 && <div className="person-card"><div><h3>{onlineError ? "اتصال به سرویس همنواز برقرار نشد" : "نوازنده‌ای آنلاین نیست"}</h3><p>{onlineError ? "لطفاً چند لحظه بعد دوباره تلاش کن." : "وقتی نوازنده‌ها آنلاین شوند اینجا نمایش داده می‌شوند."}</p></div></div>}
     </div></section>
 
-    <section className="section section-soft"><div className="container"><SectionHead title="مدرسان" text="برای یادگیری سازت، مدرس مناسب را پیدا کن و مسیرت را جدی‌تر ادامه بده." action="همه مدرسان" href="/teachers"/><div className="people-grid">{teachers.map(p => <article className="teacher-card" key={p.name}><div className="avatar">{p.avatar}</div><div><h3>{p.name}</h3><p>{p.instrument}</p><small>سطح: {p.level}</small></div><Link href="/teachers">مشاهده</Link></article>)}</div></div></section>
-
-    <section className="section container"><SectionHead title="سازت را انتخاب کن" text="نوازنده‌ها و مدرس‌های ساز موردعلاقه‌ات را سریع‌تر پیدا کن."/><div className="instrument-grid" style={{gridAutoFlow: "row", gridTemplateColumns: "repeat(3, minmax(0, 1fr))", gridAutoColumns: "unset", overflowX: "visible"}}>{instruments.map(x => <Link href={`/musicians?q=${encodeURIComponent(x)}`} key={x}><span>{instrumentIcon(x)}</span><b>{x}</b><small>پیدا کردن نوازنده</small></Link>)}<Link className="instrument-more" href="/instruments"><span>＋</span><b>همه سازها</b><small>مشاهده سازهای بیشتر</small></Link></div></section>
-
-    <section className="charity-banner container"><div className="charity-avatar">❤️</div><div><p className="eyebrow">موسیقی برای یک لبخند</p><h2>اجراهای خیریه همنواز</h2><p>نوازندگان می‌توانند برای خانه‌های سالمندان، مراکز درمانی و مؤسسه‌های خیریه، اجراهای داوطلبانه برگزار کنند.</p></div><Link href="/charity" className="outline-btn">مشاهده اجراها</Link></section>
-
-    <section className="section section-story"><div className="container story-grid"><div><p className="eyebrow">داستان همنواز</p><h2>آدم‌های موسیقی<br/><span>نباید همدیگر را گم کنند.</span></h2><p>همنواز از یک ایده ساده شروع شد: ساختن جایی که نوازنده، استاد، گروه، برگزارکننده و دوست‌دار موسیقی بتوانند همدیگر را پیدا کنند و یک آشنایی را به یک همکاری واقعی تبدیل کنند.</p><Link href="/about" className="text-link">داستان همنواز را بخوان ←</Link></div><div className="story-card"><span>♪</span><strong>یک ساز</strong><i>+</i><strong>یک آدم</strong><i>=</i><strong>یک موسیقی</strong></div></div></section>
-
-    <section className="section container"><SectionHead title="صدای همنواز" text="موسیقی‌هایی که از همکاری اعضای همنوازی متولد شده‌اند." action="همه موسیقی‌ها" href="/music"/><div className="music-grid">{["اولین تمرین", "کوچه‌های اصفهان", "با هم می‌نوازیم"].map((x,i) => <article className="music-card" key={x}><div className="cover">{["🎧","🎼","🎙️"][i]}</div><div><h3>{x}</h3><p>ساخته‌شده در یک همکاری همنوازی</p></div><button aria-label="پخش">▶</button></article>)}</div></section>
-
-    <section className="section section-soft"><div className="container"><SectionHead title="از آشنایی تا صحنه" text="همکاری‌هایی که در همنواز شروع شدند و به اجرای واقعی رسیدند." action="همه همکاری‌ها" href="/collaborations"/><div className="concert-grid">{concerts.map(c => <article className="concert-card" key={c.title}><div className="concert-cover">{c.image}<span>{c.date}</span></div><div className="concert-body"><h3>{c.title}</h3><p>{c.place}</p><Link href="/concerts">جزئیات اجرا ←</Link></div></article>)}</div></div></section>
-
-    <section className="section container"><SectionHead title="کنسرت‌ها و فروش بلیت" text="اجرای موردعلاقه‌ات را پیدا کن، صندلی‌ات را انتخاب کن و بلیت بخر." action="همه کنسرت‌ها" href="/concerts"/><div className="ticket-row">{concerts.map(c => <article className="ticket-card" key={c.title}><div><small>{c.date}</small><h3>{c.title}</h3><p>{c.place}</p></div><Link href="/concerts">خرید بلیت</Link></article>)}</div></section>
+    <section className="section container"><SectionHead title="سازت را انتخاب کن" text="نوازنده‌ها و مدرس‌های ساز موردعلاقه‌ات را سریع‌تر پیدا کن."/><div className="instrument-grid" style={{gridAutoFlow: "row", gridTemplateColumns: "repeat(3, minmax(0, 1fr))", gridAutoColumns: "unset", overflowX: "visible"}}>{instruments.map(x => <Link href={`/musicians?instrument=${encodeURIComponent(x)}`} key={x}><span>{instrumentIcon(x)}</span><b>{x}</b><small>پیدا کردن نوازنده</small></Link>)}<Link className="instrument-more" href="/instruments"><span>＋</span><b>همه سازها</b><small>مشاهده سازهای بیشتر</small></Link></div></section>
 
     <section className="final-cta container"><div><p className="eyebrow">شروع همنوازی</p><h2>{loggedIn ? "آماده‌ای همکاری بعدی‌ات را شروع کنی؟" : "موسیقی منتظر همنواز توست."}</h2></div><Link href={loggedIn ? "/musicians" : "/auth/register"} className="primary-btn">{loggedIn ? "پیدا کردن همنواز" : "ساخت پروفایل موسیقی"}</Link></section>
   </main>;
