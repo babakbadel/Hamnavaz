@@ -1,7 +1,7 @@
 from datetime import datetime, timedelta, timezone
 
 from fastapi import APIRouter, Depends, HTTPException, Query
-from sqlalchemy.orm import Session
+from sqlalchemy.orm import Session, joinedload
 
 from app.auth.dependencies import get_current_user
 from app.database.session import get_db
@@ -17,6 +17,7 @@ def _instrument_payload(row: UserInstrument) -> dict:
     return {
         "id": str(row.id),
         "instrument_id": row.instrument_id,
+        "instrument_name": row.instrument.name if row.instrument else None,
         "level": row.level,
         "years_experience": row.years_experience,
         "is_primary": row.is_primary,
@@ -103,7 +104,7 @@ def update_profile(
     profile.bio = data.bio
     db.commit()
     db.refresh(profile)
-    instruments = db.query(UserInstrument).filter(UserInstrument.user_id == current_user.id).all()
+    instruments = db.query(UserInstrument).options(joinedload(UserInstrument.instrument)).filter(UserInstrument.user_id == current_user.id).all()
     return _profile_payload(profile, instruments)
 
 
@@ -112,7 +113,7 @@ def get_my_profile(db: Session = Depends(get_db), current_user: User = Depends(g
     profile = db.query(Profile).filter(Profile.user_id == current_user.id).first()
     if profile is None:
         raise HTTPException(status_code=404, detail="Profile not found")
-    instruments = db.query(UserInstrument).filter(UserInstrument.user_id == current_user.id).all()
+    instruments = db.query(UserInstrument).options(joinedload(UserInstrument.instrument)).filter(UserInstrument.user_id == current_user.id).all()
     return _profile_payload(profile, instruments)
 
 
@@ -132,7 +133,7 @@ def get_all_musicians(
         .all()
     )
     user_ids = [profile.user_id for profile in profiles]
-    instruments = db.query(UserInstrument).filter(UserInstrument.user_id.in_(user_ids)).all() if user_ids else []
+    instruments = db.query(UserInstrument).options(joinedload(UserInstrument.instrument)).filter(UserInstrument.user_id.in_(user_ids)).all() if user_ids else []
     grouped: dict[int, list[UserInstrument]] = {}
     for row in instruments:
         grouped.setdefault(row.user_id, []).append(row)
@@ -141,7 +142,7 @@ def get_all_musicians(
 
 @router.get("/{user_id}")
 def get_musician(user_id: int, db: Session = Depends(get_db)):
-    user = db.query(User).filter(User.id == user_id, User.is_active.is_(True)).first()
+    user = db.query(User).filter(User.id == user_id, User.is_active.is_(True), User.deleted_at.is_(None)).first()
     if user is None:
         raise HTTPException(status_code=404, detail="User not found")
 
@@ -149,7 +150,7 @@ def get_musician(user_id: int, db: Session = Depends(get_db)):
     if profile is None:
         raise HTTPException(status_code=404, detail="Profile not found")
 
-    instruments = db.query(UserInstrument).filter(UserInstrument.user_id == user_id).all()
+    instruments = db.query(UserInstrument).options(joinedload(UserInstrument.instrument)).filter(UserInstrument.user_id == user_id).all()
     return {
         "user": {"id": user.id, "is_active": user.is_active},
         "profile": _profile_payload(profile, instruments),

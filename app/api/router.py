@@ -7,6 +7,7 @@ from app.api.guitar import router as guitar_router
 from app.api.musician import router as musician_router
 from app.api.instrument import router as instrument_router
 from app.api.band import router as band_router
+from app.api.recruitment import router as recruitment_router
 from app.api.musician_instrument import router as musician_instrument_router
 from app.api.producer import router as producer_router
 from app.api.search import router as search_router
@@ -35,6 +36,7 @@ def register_routers(app: FastAPI) -> None:
     app.include_router(musician_router)
     app.include_router(instrument_router)
     app.include_router(band_router)
+    app.include_router(recruitment_router)
     app.include_router(musician_instrument_router)
     app.include_router(producer_router)
 
