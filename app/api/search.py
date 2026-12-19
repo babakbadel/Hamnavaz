@@ -16,8 +16,10 @@ router = APIRouter(prefix="/search", tags=["Search"])
 LEVEL_ALIASES = {
     "مبتدی": "beginner",
     "متوسط": "intermediate",
-    "حرفه‌ای": "advanced",
-    "حرفه ای": "advanced",
+    "مقدماتی": "elementary",
+    "پیشرفته": "advanced",
+    "حرفه‌ای": "expert",
+    "حرفه ای": "expert",
     "مدرس": "teacher",
 }
 
