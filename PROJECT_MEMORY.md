@@ -176,3 +176,9 @@ Always verify current state when it matters.
 ## 12. Next Work Principle
 
 When the user says "ادامه بده", first determine the current repository state and the most recent completed work, then continue from there without introducing unrelated changes.
+
+## 2026-12-19 · HN-001-003
+
+- Work is stacked on PR #17 at `96b84444f9626804bb7ae839e5cc3d8b6728720c`. Keep that release work when integrating. The current line uses app/ and frontend/.
+- Added a group recruitment loop, instrument selection, five self-rated skills, named instruments in profiles, and a loopback-only local launcher. Read D-010, docs/GRAPH.md and docs/PROJECT_LOG.md.
+- Verified on disposable local databases. The live API remains unverified for this branch. Repair Vercel database configuration in a separate preview before any production migration. Keep credentials outside chat, source and logs.

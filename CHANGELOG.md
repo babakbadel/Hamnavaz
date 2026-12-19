@@ -1,3 +1,9 @@
+## 2026-12-19 · HN-001-003 · Band recruitment
+
+- Add member-only matching, targeted invitations, applications, recipient decisions, roster changes and notifications. Existing groups remain unlisted until they have an explicit plan.
+- Add a 22-instrument seed, five self-assessed levels, catalog-driven discovery, RTL group screens, local Vazirmatn assets and a dedicated local SQLite launcher.
+- Include concurrent decision tests and two-context browser checks. Publishing and production migration are pending.
+
 ## 2026-10-25 — Release gate repair
 
 - Fix profile create/update integration, shared API usage, browser profile loading, and profile UUID links for collaboration/messages.

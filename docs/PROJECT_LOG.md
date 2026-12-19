@@ -95,3 +95,10 @@ Treat Graphy-style graph thinking and Headroom-style development/logging discipl
 ### Explicitly deferred
 - Neon/PostgreSQL migration.
 - New external database provider.
+
+## 2026-12-19 · HN-001-003 · feat/hn-001-003-band-finder
+
+- Gap. The formation link had no working group recruitment page. Existing musician cards could send a profile ID instead of the user ID. Skill and name display differed across views.
+- Implementation. Commit 3edc61bf adds explicit plans, vacancy constraints and consent rules. Commit c3ea0db3 connects the RTL pages, catalog, profiles and tests. The desktop launcher creates its own SQLite file.
+- Result. SQLite suite 46 passed with 3 deprecation warnings. Alembic parity and four recruitment scenarios passed on a private PostgreSQL 18 instance, including simultaneous decisions. Four Chromium scenarios passed in desktop and mobile layouts. Typecheck, Next.js build, API boundary and local smoke passed.
+- Remaining blocker. At review time production /api/health returned 404. The PR #17 preview returned 500 with invalid database URL configuration. Neither remote schema nor production configuration was changed. Verify a separate preview database, migrations and HTTP JSON results before promotion.

@@ -1,5 +1,15 @@
 # Hamnavaz — Continuation TODO
 
+## 2026-12-19 · HN-001-003 · Latest checkpoint
+
+- [x] Local build, own instruments, band creation, targeted invitations, application review and confirmed roster.
+- [x] Run competing acceptances on SQLite and PostgreSQL. Recheck both browser layouts with separate users.
+- [ ] Resolve the production 404 and the earlier preview database configuration failure. Verify isolated preview with real migrations before promotion.
+- [ ] Add mobile-first account enrollment, age confirmation for adults, verification policy, consent and revocation for contact exchange, reporting and moderation.
+- [ ] Test persistence on Windows. Validate city normalization, reapplication rules and waiting-list limits with a pilot group.
+
+The sections below are historical checkpoints.
+
 ## Current execution status — 2026-08-22
 
 Production is reachable and rendering successfully. The next phase is product integration completion, not a frontend rewrite.

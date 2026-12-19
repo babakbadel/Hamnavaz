@@ -55,3 +55,7 @@ This file records intentional product and engineering decisions so they survive 
 **Decision:** Architecture changes must preserve a connected view of UI → API → domain → database → deployment, while significant changes, tests and deployment outcomes are recorded in repository history/documentation.
 
 **Reason:** Keep the project auditable and prevent isolated fixes from creating hidden integration drift.
+
+## D-010 — Consent-based membership, HN-001-003
+
+Only bands with an explicit recruitment plan appear on the new member directory. No legacy band is made visible automatically. Use the existing identity, profile, instrument and notification tables. Rank exact instrument matches by city and primary instrument. Contact fields stay out of responses. No bulk delivery. A unique band/user pair limits repeated contact. A partial unique index on accepted seat replies guards the last position. Keep the existing private one-to-one collaboration flow separate.
